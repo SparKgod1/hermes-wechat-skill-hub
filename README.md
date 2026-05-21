@@ -11,7 +11,7 @@
 ### 安装单个 skill
 
 ```bash
-hermes skills install https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/hermes-wechat-skill-hub/main/skills/research/wechat-article-exporter/SKILL.md
+hermes skills install https://raw.githubusercontent.com/SparKgod1/hermes-wechat-skill-hub/main/skills/research/wechat-article-exporter/SKILL.md
 ```
 
 ### 发布静态网页
@@ -60,7 +60,7 @@ hermes-wechat-skill-hub
 
 ```bash
 cd /opt/data/hermes-wechat-skill-hub
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/hermes-wechat-skill-hub.git
+git remote add origin https://github.com/SparKgod1/hermes-wechat-skill-hub.git
 git push -u origin main
 ```
 
