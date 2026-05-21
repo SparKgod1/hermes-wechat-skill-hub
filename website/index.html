@@ -7,41 +7,36 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Hermes Skill Hub</p>
-      <h1>微信公众号导出能力发布站</h1>
-      <p class="lead">用于把可迁移的 Hermes skills 发布给其他 Hermes：浏览、安装、复制、fork。</p>
-      <div class="actions">
-        <a class="btn primary" href="skills.json">查看技能目录</a>
-        <a class="btn" href="../skills/research/wechat-article-exporter/SKILL.md">安装 WeChat Skill</a>
+  <header class="hero wrap">
+    <div>
+      <div class="pill">Hermes Skill Hub</div>
+      <h1>微信公众号信息处理 Skill 发布站</h1>
+      <p class="sub">可直接发布给其他 Hermes：安装、复用、fork。</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#skills">查看技能</a>
+        <a class="btn" id="repo-link" href="#">GitHub 仓库</a>
       </div>
     </div>
   </header>
 
-  <main class="wrap grid">
-    <section class="card">
-      <h2>发布原则</h2>
+  <main class="wrap main-grid">
+    <section class="panel span-2">
+      <h2>定位</h2>
       <ul>
-        <li>skill 可直接复制到其他 Hermes</li>
-        <li>不依赖本地绝对路径</li>
-        <li>匿名能力和鉴权能力明确分离</li>
-        <li>适合 GitHub Pages 静态托管</li>
+        <li>把微信文章处理能力做成可迁移 Hermes skill</li>
+        <li>用一个静态网页统一发布</li>
+        <li>后续可扩展成完整信息处理 skill hub</li>
       </ul>
     </section>
 
-    <section class="card">
-      <h2>当前技能</h2>
-      <div id="skills"></div>
+    <section class="panel">
+      <h2>安装方式</h2>
+      <pre><code id="install-preview">hermes skills install &lt;skill-url&gt;</code></pre>
     </section>
 
-    <section class="card">
-      <h2>安装方法</h2>
-      <ol>
-        <li>打开 skill 的 <code>SKILL.md</code></li>
-        <li>用 <code>hermes skills install &lt;raw-url&gt;</code></li>
-        <li>或 fork 整个仓库并发布静态站</li>
-      </ol>
+    <section class="panel span-3" id="skills">
+      <h2>技能列表</h2>
+      <div id="skill-list" class="skill-list"></div>
     </section>
   </main>
 
@@ -49,17 +44,24 @@
     fetch('skills.json')
       .then(r => r.json())
       .then(data => {
-        const el = document.getElementById('skills');
-        el.innerHTML = data.skills.map(s => `
-          <article class="skill">
-            <h3>${s.name}</h3>
-            <p>${s.description}</p>
-            <p><a href="${s.skill_url}">SKILL.md</a> · <a href="${s.repo_url}">Repo</a></p>
+        document.getElementById('repo-link').href = data.site.repo;
+        const list = document.getElementById('skill-list');
+        const first = data.skills[0];
+        if (first) document.getElementById('install-preview').textContent = first.install_command;
+        list.innerHTML = data.skills.map(skill => `
+          <article class="skill-card">
+            <div class="skill-top">
+              <span class="tag">${skill.category}</span>
+              <h3>${skill.name}</h3>
+            </div>
+            <p>${skill.description}</p>
+            <div class="actions">
+              <a class="btn small primary" href="${skill.skill_url}">SKILL.md</a>
+              <a class="btn small" href="${skill.repo_url}">Repo</a>
+            </div>
+            <pre><code>${skill.install_command}</code></pre>
           </article>
         `).join('');
-      })
-      .catch(err => {
-        document.getElementById('skills').textContent = '加载失败：' + err;
       });
   </script>
 </body>

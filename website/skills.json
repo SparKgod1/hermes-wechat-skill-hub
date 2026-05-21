@@ -1,10 +1,17 @@
 {
+  "site": {
+    "title": "Hermes WeChat Skill Hub",
+    "description": "发布可迁移的 Hermes 微信文章处理技能",
+    "repo": "https://github.com/YOUR_GITHUB_USERNAME/hermes-wechat-skill-hub"
+  },
   "skills": [
     {
       "name": "wechat-article-exporter",
-      "description": "Extract readable content from direct WeChat article URLs and explain auth-gated account features.",
-      "skill_url": "../skills/research/wechat-article-exporter/SKILL.md",
-      "repo_url": "https://github.com/<you>/<repo>"
+      "category": "research",
+      "description": "Extract readable content from direct WeChat article URLs and document auth-gated account features.",
+      "install_command": "hermes skills install https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/hermes-wechat-skill-hub/main/skills/research/wechat-article-exporter/SKILL.md",
+      "skill_url": "https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/hermes-wechat-skill-hub/main/skills/research/wechat-article-exporter/SKILL.md",
+      "repo_url": "https://github.com/YOUR_GITHUB_USERNAME/hermes-wechat-skill-hub"
     }
   ]
 }
