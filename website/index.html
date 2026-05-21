@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hermes WeChat Skill Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Hermes Skill Hub</p>
+      <h1>微信公众号导出能力发布站</h1>
+      <p class="lead">用于把可迁移的 Hermes skills 发布给其他 Hermes：浏览、安装、复制、fork。</p>
+      <div class="actions">
+        <a class="btn primary" href="skills.json">查看技能目录</a>
+        <a class="btn" href="../skills/research/wechat-article-exporter/SKILL.md">安装 WeChat Skill</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap grid">
+    <section class="card">
+      <h2>发布原则</h2>
+      <ul>
+        <li>skill 可直接复制到其他 Hermes</li>
+        <li>不依赖本地绝对路径</li>
+        <li>匿名能力和鉴权能力明确分离</li>
+        <li>适合 GitHub Pages 静态托管</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>当前技能</h2>
+      <div id="skills"></div>
+    </section>
+
+    <section class="card">
+      <h2>安装方法</h2>
+      <ol>
+        <li>打开 skill 的 <code>SKILL.md</code></li>
+        <li>用 <code>hermes skills install &lt;raw-url&gt;</code></li>
+        <li>或 fork 整个仓库并发布静态站</li>
+      </ol>
+    </section>
+  </main>
+
+  <script>
+    fetch('skills.json')
+      .then(r => r.json())
+      .then(data => {
+        const el = document.getElementById('skills');
+        el.innerHTML = data.skills.map(s => `
+          <article class="skill">
+            <h3>${s.name}</h3>
+            <p>${s.description}</p>
+            <p><a href="${s.skill_url}">SKILL.md</a> · <a href="${s.repo_url}">Repo</a></p>
+          </article>
+        `).join('');
+      })
+      .catch(err => {
+        document.getElementById('skills').textContent = '加载失败：' + err;
+      });
+  </script>
+</body>
+</html>

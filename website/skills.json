@@ -1,0 +1,10 @@
+{
+  "skills": [
+    {
+      "name": "wechat-article-exporter",
+      "description": "Extract readable content from direct WeChat article URLs and explain auth-gated account features.",
+      "skill_url": "../skills/research/wechat-article-exporter/SKILL.md",
+      "repo_url": "https://github.com/<you>/<repo>"
+    }
+  ]
+}

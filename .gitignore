@@ -1,0 +1,15 @@
+# Bytecode / cache
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Build output
+/dist/
+/build/
+
+# Local secrets
+.env
