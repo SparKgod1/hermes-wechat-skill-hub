@@ -1,17 +1,17 @@
 {
   "site": {
     "title": "Hermes WeChat Skill Hub",
-    "description": "发布可迁移的 Hermes 微信文章处理技能",
+    "description": "发布可迁移的 Hermes 微信信息处理技能",
     "repo": "https://github.com/SparKgod1/hermes-wechat-skill-hub"
   },
   "skills": [
     {
       "name": "wechat-article-exporter",
       "category": "research",
-      "description": "Extract readable content from direct WeChat article URLs and document auth-gated account features.",
+      "description": "提取微信公众号文章并导出为 json、markdown、text 或 html；鉴权后可扩展到账号与列表级工作流。",
       "install_command": "hermes skills install https://raw.githubusercontent.com/SparKgod1/hermes-wechat-skill-hub/main/skills/research/wechat-article-exporter/SKILL.md",
-      "skill_url": "https://raw.githubusercontent.com/SparKgod1/hermes-wechat-skill-hub/main/skills/research/wechat-article-exporter/SKILL.md",
-      "repo_url": "https://github.com/SparKgod1/hermes-wechat-skill-hub"
+      "skill_url": "../skills/research/wechat-article-exporter/SKILL.md",
+      "repo_url": "https://github.com/SparKgod1/hermes-wechat-skill-hub/tree/main/skills/research/wechat-article-exporter"
     }
   ]
 }

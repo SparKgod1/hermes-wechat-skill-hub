@@ -4,60 +4,204 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Hermes WeChat Skill Hub</title>
+  <meta name="description" content="发布可迁移的 Hermes 微信信息处理技能：文章提取、结构化处理、批量研究工作流。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="hero wrap">
-    <div>
-      <div class="pill">Hermes Skill Hub</div>
-      <h1>微信公众号信息处理 Skill 发布站</h1>
-      <p class="sub">可直接发布给其他 Hermes：安装、复用、fork。</p>
-      <div class="cta-row">
-        <a class="btn primary" href="#skills">查看技能</a>
-        <a class="btn" id="repo-link" href="#">GitHub 仓库</a>
+  <div class="site-shell">
+    <header class="topbar wrap">
+      <a class="brand" href="#top">
+        <span class="brand-mark">H</span>
+        <span class="brand-copy">
+          <strong>Hermes WeChat Skill Hub</strong>
+          <small>Portable skills for Hermes</small>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="#skills">Skills</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+      <div class="top-actions">
+        <a class="ghost-btn" id="repo-link-top" href="#">GitHub</a>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="wrap main-grid">
-    <section class="panel span-2">
-      <h2>定位</h2>
-      <ul>
-        <li>把微信文章处理能力做成可迁移 Hermes skill</li>
-        <li>用一个静态网页统一发布</li>
-        <li>后续可扩展成完整信息处理 skill hub</li>
-      </ul>
-    </section>
+    <main id="top">
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="pill">Hermes skill publishing</span>
+            <span class="pill subtle">WeChat · Research · Automation</span>
+          </div>
+          <h1>把微信公众号信息处理能力，发布成可迁移的 Hermes 技能站</h1>
+          <p class="hero-sub">
+            一个面向 Hermes 的微信信息处理中心：可安装、可 fork、可扩展。先从文章提取开始，再走向结构化处理、批量归档、研究工作流。
+          </p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#skills">查看技能</a>
+            <a class="ghost-btn" id="repo-link-hero" href="#">查看仓库</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <strong>1</strong>
+              <span>可直接安装的 skill</span>
+            </div>
+            <div>
+              <strong>4</strong>
+              <span>现成输出格式</span>
+            </div>
+            <div>
+              <strong>∞</strong>
+              <span>后续可扩展工作流</span>
+            </div>
+          </div>
+        </div>
 
-    <section class="panel">
-      <h2>安装方式</h2>
-      <pre><code id="install-preview">hermes skills install &lt;skill-url&gt;</code></pre>
-    </section>
+        <aside class="hero-panel">
+          <div class="panel-card command-card">
+            <div class="window-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="command-label">Quick install</div>
+            <pre><code id="install-preview">hermes skills install &lt;skill-url&gt;</code></pre>
+            <div class="command-footer">
+              <span>Direct raw SKILL.md install</span>
+              <span class="status-live">Portable</span>
+            </div>
+          </div>
+          <div class="panel-card mini-grid">
+            <div>
+              <span class="mini-label">Anonymous</span>
+              <strong>Single article export</strong>
+            </div>
+            <div>
+              <span class="mini-label">Authenticated</span>
+              <strong>Account / article list APIs</strong>
+            </div>
+            <div>
+              <span class="mini-label">Formats</span>
+              <strong>json · md · text · html</strong>
+            </div>
+            <div>
+              <span class="mini-label">Use case</span>
+              <strong>Research pipeline</strong>
+            </div>
+          </div>
+        </aside>
+      </section>
 
-    <section class="panel span-3" id="skills">
-      <h2>技能列表</h2>
-      <div id="skill-list" class="skill-list"></div>
-    </section>
-  </main>
+      <section class="proof wrap" id="features">
+        <div class="section-head">
+          <span class="section-kicker">Why this exists</span>
+          <h2>不是单篇导出页面，而是给其他 Hermes 直接复用的能力单元</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Portable by default</h3>
+            <p>不依赖你的本地路径，不假设私有 cookie 已存在，别人 fork 后也能直接用。</p>
+          </article>
+          <article class="feature-card">
+            <h3>Boundary-first</h3>
+            <p>明确区分匿名能力与鉴权能力，避免把“能试”包装成“必定可用”。</p>
+          </article>
+          <article class="feature-card accent-card">
+            <h3>Hub-ready</h3>
+            <p>当前是一个 skill，后面可以继续扩成完整的信息处理 hub。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="skills-section wrap" id="skills">
+        <div class="section-head split">
+          <div>
+            <span class="section-kicker">Current skills</span>
+            <h2>已发布技能</h2>
+          </div>
+          <a class="ghost-btn" id="repo-link-skills" href="#">Open repository</a>
+        </div>
+        <div id="skill-list" class="skill-list"></div>
+      </section>
+
+      <section class="workflow-section wrap" id="install">
+        <div class="section-head">
+          <span class="section-kicker">Install flow</span>
+          <h2>安装和发布都足够直接</h2>
+        </div>
+        <div class="workflow-grid">
+          <article class="workflow-step">
+            <span class="step-tag blue">01 · Install</span>
+            <h3>用 raw SKILL.md 安装</h3>
+            <p>最稳的方式，不依赖额外平台能力。</p>
+          </article>
+          <article class="workflow-step">
+            <span class="step-tag pink">02 · Fork</span>
+            <h3>fork 仓库继续加 skill</h3>
+            <p>把单点能力逐步扩成自己的 Hermes 工具中心。</p>
+          </article>
+          <article class="workflow-step">
+            <span class="step-tag red">03 · Publish</span>
+            <h3>挂到 GitHub Pages</h3>
+            <p>把 skill 目录、安装命令、说明页统一对外发布。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="roadmap-section wrap" id="roadmap">
+        <div class="section-head">
+          <span class="section-kicker">Roadmap</span>
+          <h2>下一步可继续扩成信息处理中心</h2>
+        </div>
+        <div class="roadmap-list">
+          <div class="roadmap-item">
+            <strong>wechat-article-archiver</strong>
+            <span>批量归档与去重</span>
+          </div>
+          <div class="roadmap-item">
+            <strong>wechat-research-digest</strong>
+            <span>提取摘要、要点、引用</span>
+          </div>
+          <div class="roadmap-item">
+            <strong>wechat-account-monitor</strong>
+            <span>账号监控与增量跟踪</span>
+          </div>
+          <div class="roadmap-item">
+            <strong>wechat-to-markdown-pipeline</strong>
+            <span>导出后接入研究工作流</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <script>
     fetch('skills.json')
       .then(r => r.json())
       .then(data => {
-        document.getElementById('repo-link').href = data.site.repo;
+        const repo = data.site.repo;
+        ['repo-link-top', 'repo-link-hero', 'repo-link-skills'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.href = repo;
+        });
+
         const list = document.getElementById('skill-list');
         const first = data.skills[0];
         if (first) document.getElementById('install-preview').textContent = first.install_command;
+
         list.innerHTML = data.skills.map(skill => `
           <article class="skill-card">
-            <div class="skill-top">
-              <span class="tag">${skill.category}</span>
+            <div class="skill-head">
+              <span class="category-chip">${skill.category}</span>
               <h3>${skill.name}</h3>
             </div>
-            <p>${skill.description}</p>
-            <div class="actions">
-              <a class="btn small primary" href="${skill.skill_url}">SKILL.md</a>
-              <a class="btn small" href="${skill.repo_url}">Repo</a>
+            <p class="skill-desc">${skill.description}</p>
+            <div class="skill-actions">
+              <a class="primary-btn small" href="${skill.skill_url}">SKILL.md</a>
+              <a class="ghost-btn small" href="${skill.repo_url}">Repo</a>
             </div>
             <pre><code>${skill.install_command}</code></pre>
           </article>
